@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#08080a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>OBSIDIAN — Маркетплейс нового покоління</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<!-- ── LOADER ──────────────────────────────────────── -->
+<div class="loader" id="loader">
+  <div class="ld-logo">
+    <svg class="ld-diamond" width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <path d="M20 3L37 20L20 37L3 20L20 3Z" stroke="var(--gold)" stroke-width="1" fill="none" class="ld-path-outer"/>
+      <path d="M20 11L29 20L20 29L11 20L20 11Z" fill="var(--gold)" class="ld-path-inner"/>
+    </svg>
+    <span class="ld-word">OBSIDIAN</span>
+  </div>
+  <div class="ld-bar"><div class="ld-fill" id="ldFill"></div></div>
+  <span class="ld-pct" id="ldPct">0%</span>
+</div>
+
+<!-- ── CURSOR ──────────────────────────────────────── -->
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+<div class="cur-text" id="curText"></div>
+
+<!-- ── GRAIN ───────────────────────────────────────── -->
+<div class="grain"></div>
+
+<!-- ═══════════════════════════════════
+     HEADER
+════════════════════════════════════ -->
+<header class="header" id="header">
+  <div class="hd-wrap">
+
+    <a class="logo" href="#">
+      <svg class="logo-gem" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 1L23 12L12 23L1 12L12 1Z" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M12 6.5L17.5 12L12 17.5L6.5 12L12 6.5Z" fill="currentColor"/>
+      </svg>
+      <span class="logo-name">OBSIDIAN</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nl" href="#" data-label="Головна">Головна</a>
+      <a class="nl" href="#" data-label="Каталог">Каталог</a>
+      <a class="nl active" href="#" data-label="Оголошення">Оголошення</a>
+      <a class="nl" href="#" data-label="Premium">Premium</a>
+    </nav>
+
+    <div class="hd-right">
+      <button class="icon-btn" id="searchToggle" title="Пошук (/)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn rel" id="wishBtn" title="Обране">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wishCount">0</span>
+      </button>
+      <div class="hd-sep"></div>
+      <button class="ghost-btn" id="loginBtn">Увійти</button>
+      <button class="gold-btn mag" id="postBtn">
+        <span class="gb-plus">+</span>Подати
+      </button>
+      <button class="burger" id="burger"><span></span><span></span></button>
+    </div>
+  </div>
+
+  <!-- Searchbar -->
+  <div class="searchbar" id="searchbar">
+    <div class="sb-inner">
+      <div class="sb-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Знайдіть що завгодно…" autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="sb-cats">
+        <button class="sc active" data-c="all">Всі</button>
+        <button class="sc" data-c="electronics">Електроніка</button>
+        <button class="sc" data-c="auto">Авто</button>
+        <button class="sc" data-c="realty">Нерухомість</button>
+        <button class="sc" data-c="fashion">Мода</button>
+        <button class="sc" data-c="sport">Спорт</button>
+      </div>
+      <div class="sb-popular">
+        <span class="sbp-label">Популярне:</span>
+        <span class="sbp-tag" data-q="iPhone 15">iPhone 15</span>
+        <span class="sbp-tag" data-q="MacBook">MacBook</span>
+        <span class="sbp-tag" data-q="BMW">BMW</span>
+        <span class="sbp-tag" data-q="Квартира Київ">Квартира Київ</span>
+        <span class="sbp-tag" data-q="PlayStation 5">PlayStation 5</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <nav>
+    <a class="mm-link" href="#">Головна</a>
+    <a class="mm-link" href="#">Каталог</a>
+    <a class="mm-link" href="#">Оголошення</a>
+    <a class="mm-link" href="#">Premium</a>
+  </nav>
+  <div class="mm-actions">
+    <button class="ghost-btn w-full">Увійти</button>
+    <button class="gold-btn w-full">+ Подати оголошення</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hb-orb hb-orb-a"></div>
+    <div class="hb-orb hb-orb-b"></div>
+    <div class="hb-orb hb-orb-c"></div>
+    <div class="hb-grid"></div>
+    <div class="hb-lines">
+      <div class="hbl"></div><div class="hbl"></div><div class="hbl"></div>
+      <div class="hbl"></div><div class="hbl"></div>
+    </div>
+  </div>
+
+  <!-- Floating UI cards -->
+  <div class="hero-floats">
+    <div class="hf-card hf-card-a" id="hfA">
+      <div class="hfc-tag">PREMIUM</div>
+      <div class="hfc-emoji">💻</div>
+      <div class="hfc-name">MacBook Pro M3</div>
+      <div class="hfc-price">245 000 ₴</div>
+    </div>
+    <div class="hf-card hf-card-b" id="hfB">
+      <div class="hfc-live"><span></span>Зараз дивляться</div>
+      <div class="hfc-views">847 переглядів</div>
+    </div>
+    <div class="hf-card hf-card-c" id="hfC">
+      <div class="hfc-emoji sm">🚗</div>
+      <div class="hfc-name sm">BMW 5 Series</div>
+      <div class="hfc-price sm">1 850 000 ₴</div>
+    </div>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-eyebrow">
+      <span class="he-line"></span>
+      <span class="he-txt">Маркетплейс нового покоління</span>
+      <span class="he-line"></span>
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="hh-row"><span class="hh-w hh-w1">Купи</span><span class="hh-p">,</span></span>
+      <span class="hh-row"><span class="hh-w hh-w2 italic">Продай</span><span class="hh-p">,</span></span>
+      <span class="hh-row">
+        <span class="hh-w hh-w3">Знайди</span>
+        <span class="hh-accent">своє.</span>
+      </span>
+    </h1>
+
+    <p class="hero-sub">Елегантно. Безпечно. Швидко.</p>
+
+    <div class="hero-actions">
+      <button class="hero-search-pill" id="heroSearchPill">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span id="heroSearchLabel">Що шукаєте?</span>
+        <span class="hsp-hint">Пошук</span>
+      </button>
+      <button class="gold-btn lg mag" id="heroBrowse">Переглянути все</button>
+    </div>
+
+    <div class="hero-chips">
+      <span class="chip" data-q="iPhone">📱 iPhone</span>
+      <span class="chip" data-q="Ноутбук">💻 Ноутбук</span>
+      <span class="chip" data-q="BMW">🚗 Авто</span>
+      <span class="chip" data-q="Квартира">🏠 Квартири</span>
+      <span class="chip" data-q="Велосипед">🚴 Велосипеди</span>
+      <span class="chip" data-q="PlayStation">🎮 Ігри</span>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hs-item"><span class="hs-n" data-to="12847">0</span><span class="hs-l">Оголошень</span></div>
+    <div class="hs-sep"></div>
+    <div class="hs-item"><span class="hs-n" data-to="4209">0</span><span class="hs-l">Продавців</span></div>
+    <div class="hs-sep"></div>
+    <div class="hs-item"><span class="hs-n" data-to="98">0</span><span class="hs-l">% задоволені</span></div>
+    <div class="hs-sep"></div>
+    <div class="hs-item"><span class="hs-n" data-to="24">0</span><span class="hs-l">год підтримка</span></div>
+  </div>
+
+  <div class="hero-scroll-cue">
+    <div class="hsc-mouse"><div class="hsc-wheel"></div></div>
+    <span>Скрол</span>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><span>🔒</span>Безпечні угоди</div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span>⚡</span>Миттєве розміщення</div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span>✦</span>Верифіковані продавці</div>
+    <div class="trust-div"></div>
+    <div class="trust-item"><span>💬</span>Підтримка 24/7</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     CATEGORIES
+════════════════════════════════════ -->
+<section class="sec cats-sec">
+  <div class="con">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Навігація</div>
+        <h2 class="sec-title">Категорії</h2>
+      </div>
+      <a class="see-all" href="#">Всі категорії →</a>
+    </div>
+    <div class="cats-grid" id="catsGrid"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FEATURED (horizontal scroll)
+════════════════════════════════════ -->
+<section class="sec feat-sec">
+  <div class="con">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag hot">🔥 Гаряче</div>
+        <h2 class="sec-title">Топ оголошення</h2>
+      </div>
+      <div class="scroll-btns">
+        <button class="scr-btn" id="featPrev">←</button>
+        <button class="scr-btn" id="featNext">→</button>
+      </div>
+    </div>
+    <div class="feat-outer">
+      <div class="feat-track" id="featTrack"><!-- JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     ADS GRID
+════════════════════════════════════ -->
+<section class="sec ads-sec" id="adsSec">
+  <div class="con">
+    <!-- Toolbar -->
+    <div class="ads-toolbar">
+      <div class="at-left">
+        <h2 class="sec-title sm">Свіжі оголошення</h2>
+        <span class="ads-cnt" id="adsCnt">0 оголошень</span>
+      </div>
+      <div class="at-right">
+        <!-- Filter tabs -->
+        <div class="ftabs" id="ftabs">
+          <button class="ft active" data-f="all">Всі</button>
+          <button class="ft" data-f="electronics">Електроніка</button>
+          <button class="ft" data-f="auto">Авто</button>
+          <button class="ft" data-f="realty">Нерухомість</button>
+          <button class="ft" data-f="fashion">Мода</button>
+          <button class="ft" data-f="sport">Спорт</button>
+        </div>
+        <!-- Sort -->
+        <div class="sort-wrap">
+          <button class="sort-btn" id="sortBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+            <span id="sortLabel">Новіші</span>
+          </button>
+          <div class="sort-dd" id="sortDd">
+            <button class="sdd-opt active" data-s="newest">Новіші</button>
+            <button class="sdd-opt" data-s="price_asc">Ціна ↑</button>
+            <button class="sdd-opt" data-s="price_desc">Ціна ↓</button>
+            <button class="sdd-opt" data-s="popular">Популярні</button>
+          </div>
+        </div>
+        <!-- View -->
+        <div class="view-tog">
+          <button class="vt active" data-v="grid">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="0" width="6.5" height="6.5" rx="1"/><rect x="9.5" y="0" width="6.5" height="6.5" rx="1"/><rect x="0" y="9.5" width="6.5" height="6.5" rx="1"/><rect x="9.5" y="9.5" width="6.5" height="6.5" rx="1"/></svg>
+          </button>
+          <button class="vt" data-v="list">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="1" width="16" height="2.5" rx="1"/><rect x="0" y="7" width="16" height="2.5" rx="1"/><rect x="0" y="13" width="16" height="2.5" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ads-grid" id="adsGrid"><!-- JS --></div>
+
+    <div class="lm-wrap">
+      <button class="lm-btn" id="loadMore">
+        <span class="lm-txt">Завантажити ще</span>
+        <span class="lm-count" id="lmCnt"></span>
+        <svg class="lm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     PREMIUM PROMO
+════════════════════════════════════ -->
+<section class="promo-sec">
+  <div class="promo-bg">
+    <div class="promo-glow"></div>
+    <div class="promo-grid"></div>
+  </div>
+  <div class="promo-inner">
+    <div class="promo-left">
+      <div class="sec-tag" style="color:var(--gold)">Ексклюзив</div>
+      <h2 class="promo-title">Підніміть<br><em>оголошення</em><br>на вершину</h2>
+      <p class="promo-desc">Premium — золота позначка, пріоритетний показ у пошуку та аналітика в реальному часі.</p>
+      <div class="promo-nums">
+        <div class="pn"><span class="pn-n">10×</span><span class="pn-l">більше переглядів</span></div>
+        <div class="pn"><span class="pn-n">3×</span><span class="pn-l">більше дзвінків</span></div>
+        <div class="pn"><span class="pn-n">7</span><span class="pn-l">днів</span></div>
+      </div>
+      <div class="promo-btns">
+        <button class="gold-btn lg mag">Отримати Premium</button>
+        <button class="promo-link">Дізнатися більше →</button>
+      </div>
+    </div>
+    <div class="promo-right">
+      <div class="card-stack">
+        <div class="cs-card cs-back"><div class="csc-e">🚗</div><div><div class="csc-t">BMW 5 Series</div><div class="csc-p">1 850 000 ₴</div></div></div>
+        <div class="cs-card cs-mid"><div class="csc-e">📱</div><div><div class="csc-t">iPhone 15 Pro</div><div class="csc-p">52 000 ₴</div></div></div>
+        <div class="cs-card cs-front">
+          <div class="csf-badge">★ PREMIUM</div>
+          <div class="csc-e lg">💻</div>
+          <div>
+            <div class="csc-t">MacBook Pro M3</div>
+            <div class="csc-p gold">245 000 ₴</div>
+          </div>
+          <div class="csf-stats"><span>👁 847</span><span>📞 34</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"><!-- JS --></div></div>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer class="footer">
+  <div class="con">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#">
+          <svg class="logo-gem" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 1L23 12L12 23L1 12L12 1Z" stroke="currentColor" stroke-width="1" fill="none"/><path d="M12 6.5L17.5 12L12 17.5L6.5 12L12 6.5Z" fill="currentColor"/></svg>
+          <span class="logo-name">OBSIDIAN</span>
+        </a>
+        <p class="footer-tagline">Преміальний маркетплейс для тих,<br>хто цінує час та якість.</p>
+        <div class="footer-soc">
+          <a class="fsoc" href="#">TG</a>
+          <a class="fsoc" href="#">IG</a>
+          <a class="fsoc" href="#">YT</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col"><h5>Платформа</h5><a href="#">Про нас</a><a href="#">Правила</a><a href="#">Безпека</a><a href="#">Блог</a></div>
+        <div class="fl-col"><h5>Продавцям</h5><a href="#">Розмістити</a><a href="#">Premium</a><a href="#">Поради</a><a href="#">Аналітика</a></div>
+        <div class="fl-col"><h5>Підтримка</h5><a href="#">Допомога</a><a href="#">Контакти</a><a href="#">FAQ</a></div>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2025 OBSIDIAN</span>
+      <span>🇺🇦 Розроблено в Україні</span>
+      <div><a href="#">Конфіденційність</a><a href="#">Умови</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════
+     MODALS
+════════════════════════════════════ -->
+
+<!-- Ad Modal -->
+<div class="overlay" id="adOverlay" aria-hidden="true">
+  <div class="modal ad-modal" id="adModal">
+    <button class="modal-close" id="adClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="adBody"><!-- JS --></div>
+  </div>
+</div>
+
+<!-- Post Modal -->
+<div class="overlay" id="postOverlay" aria-hidden="true">
+  <div class="modal post-modal" id="postModal">
+    <button class="modal-close" id="postClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="pm-head">
+      <div class="sec-tag">Нове оголошення</div>
+      <h2 class="pm-title">Розмістити оголошення</h2>
+      <div class="pm-steps">
+        <div class="pm-step active" data-s="1"><span>1</span>Основне</div>
+        <div class="pm-step-line"></div>
+        <div class="pm-step" data-s="2"><span>2</span>Деталі</div>
+        <div class="pm-step-line"></div>
+        <div class="pm-step" data-s="3"><span>3</span>Контакт</div>
+      </div>
+    </div>
+
+    <!-- Page 1 -->
+    <div class="pm-page active" id="pmP1">
+      <div class="fg">
+        <label class="fl">Заголовок <span class="req">*</span></label>
+        <input class="fi" type="text" placeholder="Наприклад: iPhone 15 Pro 256GB">
+        <span class="fh">Чим точніший — тим більше переглядів</span>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Категорія <span class="req">*</span></label>
+          <select class="fi"><option value="">Оберіть</option><option>Електроніка</option><option>Авто</option><option>Нерухомість</option><option>Мода</option><option>Дім і сад</option><option>Спорт</option></select>
+        </div>
+        <div class="fg">
+          <label class="fl">Місто <span class="req">*</span></label>
+          <input class="fi" type="text" placeholder="Київ">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Фото</label>
+        <div class="upload-zone" id="uploadZone">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Перетягніть або <span>оберіть фото</span></p>
+          <small>PNG, JPG до 10MB · до 10 фото</small>
+        </div>
+      </div>
+      <div class="pm-nav"><span></span><button class="gold-btn" id="s1next">Далі →</button></div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="pm-page" id="pmP2">
+      <div class="frow">
+        <div class="fg"><label class="fl">Ціна (₴) <span class="req">*</span></label><input class="fi" type="number" placeholder="0"></div>
+        <div class="fg"><label class="fl">Стан</label><select class="fi"><option>Новий</option><option>Як новий</option><option>Б/в хороший</option><option>Б/в задовільний</option></select></div>
+      </div>
+      <div class="fg"><label class="fl">Опис <span class="req">*</span></label><textarea class="fi ftextarea" placeholder="Детально опишіть товар…"></textarea></div>
+      <div class="toggles">
+        <label class="toggle-label"><input type="checkbox" class="toggle-inp"><span class="toggle-track"></span>Торг доречний</label>
+        <label class="toggle-label"><input type="checkbox" class="toggle-inp"><span class="toggle-track"></span>Обмін можливий</label>
+      </div>
+      <div class="pm-nav"><button class="ghost-btn" id="s2back">← Назад</button><button class="gold-btn" id="s2next">Далі →</button></div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="pm-page" id="pmP3">
+      <div class="fg"><label class="fl">Ім'я <span class="req">*</span></label><input class="fi" type="text" placeholder="Ваше ім'я"></div>
+      <div class="fg"><label class="fl">Телефон <span class="req">*</span></label><input class="fi" type="tel" placeholder="+38 (0__) ___-__-__"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="email@example.com"></div>
+      <div class="upsell">
+        <div class="upsell-left">
+          <span class="upsell-badge">★ PREMIUM</span>
+          <div><div class="upsell-title">Підняти на топ — 99₴</div><div class="upsell-desc">10× переглядів · золота позначка · пріоритет у пошуку</div></div>
+        </div>
+        <label class="toggle-label"><input type="checkbox" class="toggle-inp" id="premCheck"><span class="toggle-track"></span></label>
+      </div>
+      <div class="pm-nav"><button class="ghost-btn" id="s3back">← Назад</button><button class="gold-btn" id="submitPost">Розмістити ✓</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-shelf" id="toastShelf"></div>
+
+<!-- ── MOBILE BOTTOM NAV ──────────────────────────────── -->
+<nav class="mob-nav-bar" id="mobNavBar">
+  <a class="mnb-item active" href="#" data-page="home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Головна</span>
+  </a>
+  <a class="mnb-item" href="#" data-page="catalog" id="mobCatBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Каталог</span>
+  </a>
+  <button class="mnb-post" id="mobPostBtn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+  <a class="mnb-item" href="#" data-page="search" id="mobSearchBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span>Пошук</span>
+  </a>
+  <a class="mnb-item" href="#" data-page="profile" id="mobWishNavBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Обране</span>
+    <span class="mnb-badge" id="mobWishBadge">0</span>
+  </a>
+</nav>
+
+<!-- ── MOBILE CATEGORY SHEET ──────────────────────────── -->
+<div class="sheet-overlay" id="catSheetOverlay">
+  <div class="bottom-sheet" id="catSheet">
+    <div class="bs-handle"></div>
+    <div class="bs-head">
+      <h3 class="bs-title">Категорії</h3>
+      <button class="bs-close" id="catSheetClose">✕</button>
+    </div>
+    <div class="bs-cats-grid" id="bsCatsGrid"><!-- JS --></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
